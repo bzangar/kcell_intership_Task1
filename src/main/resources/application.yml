@@ -1,0 +1,24 @@
+app:
+  fx:
+    base-currency: KZT
+    supported-currencies:
+      - KZT
+      - USD
+      - EUR
+    cache-ttl: 5m
+    provider:
+      base-url: https://api.exchangerate.host
+      latest-path: /live
+      timeout-ms: 2000
+      access-key: API_KEY
+
+spring:
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+  cache:
+    type: redis
+
+logging:
+  level:
+    com.example.fx: INFO
